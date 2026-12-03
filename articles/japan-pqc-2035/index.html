@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>日本の耐量子計算機暗号(PQC)移行はいつまで? 政府は原則2035年、金融は2030年代半ば | 暗号移行ナビ</title>
+<meta name="description" content="日本政府(国家サイバー統括室)は政府機関のPQC移行を原則2035年までに完了する方針。金融庁の検討会報告書は、優先度の高いシステムで2030年代半ばを目安にPQCを使える状態にすることを求めています。米国・EUとの違いと、企業がやるべきことを整理します。">
+<link rel="canonical" href="https://pphouse.github.io/angou-ikou-navi/articles/japan-pqc-2035/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="日本のPQC移行はいつまで? 政府は原則2035年、金融は2030年代半ば">
+<meta property="og:url" content="https://pphouse.github.io/angou-ikou-navi/articles/japan-pqc-2035/">
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "日本の耐量子計算機暗号(PQC)移行はいつまで? 政府は原則2035年、金融は2030年代半ば",
+      "datePublished": "2026-12-04",
+      "dateModified": "2026-12-04",
+      "inLanguage": "ja",
+      "author": {"@type": "Organization", "name": "暗号移行ナビ", "url": "https://pphouse.github.io/angou-ikou-navi/"},
+      "publisher": {"@type": "Organization", "name": "暗号移行ナビ", "url": "https://pphouse.github.io/angou-ikou-navi/"},
+      "mainEntityOfPage": "https://pphouse.github.io/angou-ikou-navi/articles/japan-pqc-2035/",
+      "about": ["耐量子計算機暗号", "PQC移行", "国家サイバー統括室", "金融庁"]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "日本政府のPQC移行期限はいつですか?", "acceptedAnswer": {"@type": "Answer", "text": "内閣官房国家サイバー統括室が2025年11月20日に公表した中間とりまとめで、政府機関等は原則2035年までにPQCへ移行する目標が示されました。工程表は2026年度に策定されます。"}},
+        {"@type": "Question", "name": "金融機関のPQC移行の目安はいつですか?", "acceptedAnswer": {"@type": "Answer", "text": "金融庁の検討会報告書(2024年11月26日公表)は、各組織内の優先度の高いシステムについて、2030年代半ばを目安にPQCのアルゴリズムを利用可能な状態にすることが望ましいとしています。"}},
+        {"@type": "Question", "name": "民間企業にもPQC移行の義務はありますか?", "acceptedAnswer": {"@type": "Answer", "text": "政府の中間とりまとめは主に政府機関等を対象としています。ただし重要インフラや民間事業者も考慮すべき課題とされ、関係府省庁が移行を後押しするとしています。"}}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site">
+  <div class="wide">
+    <a class="logo" href="../../">暗号移行<span>ナビ</span></a>
+    <nav class="site"><a href="../">解説記事</a><a href="../../about.html">運営について</a></nav>
+  </div>
+</header>
+<main class="wrap">
+<p class="breadcrumb"><a href="../../">ホーム</a> › <a href="../">解説記事</a> › 日本のPQC移行</p>
+<article>
+<h1>日本の耐量子計算機暗号(PQC)移行はいつまで? 政府は原則2035年、金融は2030年代半ば</h1>
+<p class="meta">公開: 2026年12月4日 ・ 最終更新: 2026年12月4日 ・ 暗号移行ナビ</p>
+
+<div class="summary">
+<h2>要点</h2>
+<ul>
+<li>政府機関は<strong>原則2035年まで</strong>にPQCへ移行する。内閣官房国家サイバー統括室が2025年11月20日に中間とりまとめを公表し、<strong>2026年度に工程表</strong>を作る。</li>
+<li>機微な情報や長期間守る必要がある情報を扱うシステムは、<strong>2035年より前倒し</strong>での移行を検討するとされている。</li>
+<li>金融庁の検討会報告書(2024年11月26日)は、優先度の高いシステムで<strong>2030年代半ばを目安</strong>にPQCを使える状態にすることを求めている。</li>
+<li>共通鍵暗号について、日本政府は128bit相当の鍵長を<strong>より強い鍵長へ変更する検討</strong>を求めており、AES-128を引き続き承認する米国NISTとは考え方が異なる。</li>
+</ul>
+</div>
+
+<h2>政府機関の方針(国家サイバー統括室)</h2>
+<p>内閣官房国家サイバー統括室は2025年11月20日、「政府機関等における耐量子計算機暗号(PQC)への移行について(中間とりまとめ)」を公表しました。主な内容は次のとおりです。</p>
+<div class="table-wrap">
+<table>
+<tr><th>項目</th><th>内容</th></tr>
+<tr><td>移行の目標</td><td>原則2035年までにPQCへ移行する</td></tr>
+<tr><td>工程表</td><td>2026年度に、関係府省庁が連携して策定する</td></tr>
+<tr><td>対象組織</td><td>「政府機関等のサイバーセキュリティ対策のための統一規範」の対象組織</td></tr>
+<tr><td>対象システム</td><td>「統一基準」の対象となる情報システム</td></tr>
+<tr><td>優先順位</td><td>機微な情報や長期間の保護が必要な情報を扱うシステムは、より早期の移行を検討する</td></tr>
+<tr><td>共通鍵暗号・ハッシュ</td><td>128bit相当の鍵長は、より強い鍵長への変更を検討する。工程表の移行対象にも含む</td></tr>
+<tr><td>民間への波及</td><td>重要インフラや民間事業者も考慮すべき課題とし、関係府省庁が移行を後押しする</td></tr>
+</table>
+</div>
+<p>早期の移行が求められる背景には、今の暗号通信を保存しておき、将来の量子計算機で解読する「Harvest Now, Decrypt Later」と呼ばれる攻撃のリスクがあります。</p>
+
+<h2>金融機関の目安(金融庁の検討会報告書)</h2>
+<p>金融庁は2024年7月から10月にかけて「預金取扱金融機関の耐量子計算機暗号への対応に関する検討会」を開き、2024年11月26日に報告書を公表しました。3メガバンクや業界団体の代表者、暗号の有識者が参加しています。</p>
+<ul>
+<li><strong>時期の目安:</strong>各組織内の優先度の高いシステムは、2030年代半ばを目安にPQCのアルゴリズムを利用可能な状態にすることが望ましいとしています。</li>
+<li><strong>進め方:</strong>危殆化の影響を受ける情報資産を洗い出し、重要性に応じて優先順位を付けるよう求めています。</li>
+<li><strong>体制:</strong>長期にわたり多くの資源が必要になるため、経営陣のリーダーシップのもとで全社的に取り組むべきとしています。</li>
+<li><strong>規制の可能性:</strong>米国政府の動きを踏まえ、預金取扱金融機関向けの法令に移行対応が盛り込まれる可能性にも触れています。</li>
+</ul>
+<p>報告書は法令に基づく審議会の成果物ではなく、業界の参考資料という位置づけです。</p>
+
+<h2 id="overseas">米国・EUとの比較</h2>
+<div class="table-wrap">
+<table>
+<tr><th>地域</th><th>2030年前後</th><th>2035年</th></tr>
+<tr><td>日本(政府)</td><td>機微・長期保護の情報を扱うシステムは前倒しを検討</td><td>原則として移行完了</td></tr>
+<tr><td>日本(金融)</td><td>2030年代半ばを目安に、優先システムでPQCを使える状態に</td><td>—</td></tr>
+<tr><td>米国</td><td>量子計算機に弱い公開鍵暗号は2030年以降に非推奨。重要な連邦システムは2030年末までにPQC鍵確立</td><td>使用不可</td></tr>
+<tr><td>EU</td><td>2026年末までに各国が計画を作り、高リスク用途は2030年末までに移行</td><td>中・低リスク用途の多くも移行</td></tr>
+</table>
+</div>
+<p>米国の詳細は<a href="../nist-ir-8547/">NIST IR 8547の解説</a>を参照してください。</p>
+
+<h2>国内で進む実証</h2>
+<p>2026年には、量子鍵配送(QKD)とPQCを組み合わせる実証が国内でも相次ぎました。</p>
+<ul>
+<li>NTTドコモビジネス・東芝・NECが、東名阪を結ぶ約600kmの量子暗号通信網の構築を始めた(2026年6月発表)。</li>
+<li>KDDIなど4社が、商用網でQKDとPQCを組み合わせ、57.6Tbpsのデータ伝送に成功した(2026年2月発表)。</li>
+<li>NECと日本IBMが、QKDとPQCを組み合わせたハイブリッド型の通信技術の実証に成功した(2026年11月発表)。金融機関の勘定系などへの適用を想定している。</li>
+</ul>
+
+<h2>企業がやるべきこと</h2>
+<ol>
+<li><strong>暗号の棚卸し:</strong>どのシステムで、どの暗号を使っているかを洗い出します。結果は<a href="../cbom/">CBOM(暗号部品表)</a>としてまとめると、継続的に更新しやすくなります。</li>
+<li><strong>期限との対応づけ:</strong>洗い出した暗号ごとに、どの規則のどの期限に当たるかを整理します。政府調達、金融、輸出先(米国・EU)で適用される期限が異なるため、自社に関係するものを絞ります。</li>
+<li><strong>優先順位づけ:</strong>長く秘密にすべきデータ、外部とつながる通信(TLSなど)、更新に時間がかかる機器を先に計画します。</li>
+<li><strong>2026年度の工程表を確認:</strong>政府の工程表が出たら、自社の計画との差を確認します。</li>
+</ol>
+
+<p class="note">この記事は公開情報をもとに、AIの支援を受けて作成しています。規制の解釈や自社への適用は、原文を確認のうえ各組織の責任で判断してください。</p>
+
+<h2>出典</h2>
+<ul class="sources">
+<li><a href="https://atmarkit.itmedia.co.jp/ait/articles/2512/08/news045.html">@IT「日本政府、2035年までに耐量子計算機暗号(PQC)に移行する方針」</a></li>
+<li><a href="https://internet.watch.impress.co.jp/docs/news/2065972.html">INTERNET Watch「政府機関における耐量子計算機暗号への移行は2035年まで、NCOが中間とりまとめ」</a></li>
+<li><a href="https://www.fsa.go.jp/singi/pqc/index.html">金融庁「預金取扱金融機関の耐量子計算機暗号への対応に関する検討会」</a></li>
+<li><a href="https://www.fsa.go.jp/singi/pqc/houkokusyo.pdf">金融庁 検討会報告書(PDF)</a></li>
+<li><a href="https://digital-strategy.ec.europa.eu/en/library/coordinated-implementation-roadmap-transition-post-quantum-cryptography">European Commission「A Coordinated Implementation Roadmap for the Transition to Post-Quantum Cryptography」</a></li>
+<li><a href="https://www.ntt.com/about-us/press-releases/news/article/2026/0630_2.html">NTTドコモビジネス・東芝・NEC 報道発表(2026年6月30日)</a></li>
+<li><a href="https://it.impress.co.jp/articles/-/29008">IT Leaders「KDDIのデータセンターを結ぶ商用ネットワーク上で量子鍵配送によるデータ伝送に成功」</a></li>
+<li><a href="https://cloud.watch.impress.co.jp/docs/news/2157177.html">クラウドWatch「NECと日本IBM、QKDとPQC技術を組み合わせたハイブリッド型量子安全通信技術の実証に成功」</a></li>
+</ul>
+</article>
+</main>
+<footer class="site"><div class="wide"><p><a href="../../">暗号移行ナビ</a><a href="../">解説記事</a><a href="mailto:dazhong7010@gmail.com">お問い合わせ</a></p></div></footer>
+</body>
+</html>

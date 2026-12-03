@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CBOM(暗号部品表)とは? 作り方と、日本の規制への対応づけ | 暗号移行ナビ</title>
+<meta name="description" content="CBOM(Cryptography Bill of Materials、暗号部品表)は、システムで使われている暗号アルゴリズム・鍵・証明書・ライブラリの一覧です。なぜ今必要か、CBOMkitやcdxgenでの作り方、日本の規制とつなげるときの注意点を解説します。">
+<link rel="canonical" href="https://pphouse.github.io/angou-ikou-navi/articles/cbom/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="CBOM(暗号部品表)とは? 作り方と日本の規制への対応づけ">
+<meta property="og:url" content="https://pphouse.github.io/angou-ikou-navi/articles/cbom/">
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "CBOM(暗号部品表)とは? 作り方と、日本の規制への対応づけ",
+      "datePublished": "2026-12-04",
+      "dateModified": "2026-12-04",
+      "inLanguage": "ja",
+      "author": {"@type": "Organization", "name": "暗号移行ナビ", "url": "https://pphouse.github.io/angou-ikou-navi/"},
+      "publisher": {"@type": "Organization", "name": "暗号移行ナビ", "url": "https://pphouse.github.io/angou-ikou-navi/"},
+      "mainEntityOfPage": "https://pphouse.github.io/angou-ikou-navi/articles/cbom/",
+      "about": ["CBOM", "Cryptography Bill of Materials", "暗号部品表", "CycloneDX"]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "CBOMとは何ですか?", "acceptedAnswer": {"@type": "Answer", "text": "CBOM(Cryptography Bill of Materials、暗号部品表)は、ソフトウェアや機器、システムで使われている暗号アルゴリズム、鍵、証明書、暗号ライブラリなどを機械可読な形でまとめた一覧です。CycloneDXの形式が広く使われています。"}},
+        {"@type": "Question", "name": "CBOMはどのツールで作れますか?", "acceptedAnswer": {"@type": "Answer", "text": "オープンソースでは、IBM Researchが開発しPost-Quantum Cryptography Allianceに移ったCBOMkitや、OWASPのcdxgenなどがあります。"}},
+        {"@type": "Question", "name": "CBOMがあれば移行計画は完成しますか?", "acceptedAnswer": {"@type": "Answer", "text": "完成しません。CBOMは何が使われているかの一覧であり、それぞれの暗号がどの規則のどの期限に当たるか、どの順で移行するかは別に判断する必要があります。"}}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site">
+  <div class="wide">
+    <a class="logo" href="../../">暗号移行<span>ナビ</span></a>
+    <nav class="site"><a href="../">解説記事</a><a href="../../about.html">運営について</a></nav>
+  </div>
+</header>
+<main class="wrap">
+<p class="breadcrumb"><a href="../../">ホーム</a> › <a href="../">解説記事</a> › CBOM</p>
+<article>
+<h1>CBOM(暗号部品表)とは? 作り方と、日本の規制への対応づけ</h1>
+<p class="meta">公開: 2026年12月4日 ・ 最終更新: 2026年12月4日 ・ 暗号移行ナビ</p>
+
+<div class="summary">
+<h2>要点</h2>
+<ul>
+<li><strong>CBOM(暗号部品表)</strong>は、システムで使われている暗号アルゴリズム・鍵・証明書・暗号ライブラリなどの一覧。ソフトウェア部品表(SBOM)の暗号版にあたる。</li>
+<li>米国の大統領令14412(2026年6月)は、CBOMを初めて政府の公式な成果物として名指しした。</li>
+<li>オープンソースの<strong>CBOMkit</strong>や<strong>cdxgen</strong>で、ソースコードやコンテナイメージから作れる。</li>
+<li>CBOMは「何が使われているか」の一覧で、「いつまでに何をするか」は別に判断が必要。日本の規制と結びつける作業は、今は多くが人手で行われている。</li>
+</ul>
+</div>
+
+<h2>CBOMとは</h2>
+<p>CBOM(Cryptography Bill of Materials)は、ソフトウェア、ファームウェア、機器、システムに含まれる暗号の資産を、機械で読める形でまとめた一覧です。ソフトウェアの部品を一覧にするSBOMを、暗号に広げたものと考えると分かりやすいでしょう。</p>
+<p>形式としては、SBOMでも使われる<strong>CycloneDX</strong>のCBOMスキーマが広く使われています。一般に次のような情報を記録します。</p>
+<div class="table-wrap">
+<table>
+<tr><th>記録する項目</th><th>例</th></tr>
+<tr><td>アルゴリズム</td><td>RSA-2048、ECDSA P-256、AES-256-GCM、ML-KEM-768</td></tr>
+<tr><td>鍵・証明書</td><td>TLS証明書、署名鍵、HSMで管理する鍵</td></tr>
+<tr><td>プロトコル</td><td>TLS 1.2 / 1.3、IPsec、SSH</td></tr>
+<tr><td>暗号ライブラリ</td><td>OpenSSL、BoringSSLなどと、そのバージョン</td></tr>
+<tr><td>使われている場所</td><td>どのアプリ、どのファイル、どのコンテナか</td></tr>
+</table>
+</div>
+
+<h2>なぜ今CBOMが求められるのか</h2>
+<ul>
+<li><strong>耐量子計算機暗号(PQC)への移行:</strong>RSAや楕円曲線暗号は、米国では2030年以降に非推奨、2035年以降に使用不可となります(<a href="../nist-ir-8547/">NIST IR 8547</a>)。日本政府も原則2035年までの移行を目標にしています(<a href="../japan-pqc-2035/">解説</a>)。移行の出発点は、どこで何を使っているかの把握です。</li>
+<li><strong>米国の大統領令14412:</strong>2026年6月22日に署名されたこの大統領令は、CBOMを初めて名指しし、CISAとNISTに270日以内にCBOMの最低限の要素を示すよう指示しました。米国政府に製品を納める企業にも波及すると見られています。</li>
+<li><strong>EUのサイバーレジリエンス法(CRA):</strong>EU市場で売るデジタル製品にSBOMを求めています。報告義務は2026年9月11日から、主な義務は2027年12月11日から適用されます。CBOMは、その暗号部分を担うものと位置づけられています。</li>
+<li><strong>PCI DSS 4.0:</strong>カード情報を扱う事業者に、使用している暗号スイートやプロトコルを文書化し、定期的に見直すことを求めています。</li>
+</ul>
+
+<h2>CBOMの作り方</h2>
+<p>手作業で一覧を作ることもできますが、規模が大きいとすぐに古くなります。オープンソースのツールを使い、開発の流れの中で自動的に作るのが一般的です。</p>
+<div class="table-wrap">
+<table>
+<tr><th>ツール</th><th>できること</th></tr>
+<tr><td><a href="https://github.com/IBM/cbomkit">CBOMkit</a></td><td>IBM Researchが開発し、Post-Quantum Cryptography Alliance(PQCA)に移ったツール群。ソースコードを走査する「Hyperion」(Java・Python・Goに対応する<a href="https://github.com/PQCA/sonar-cryptography">SonarQubeプラグイン</a>が中核)、コンテナイメージを調べる「Theia」、結果を可視化する「Coeus」、GitHub Actionなどがある</td></tr>
+<tr><td><a href="https://github.com/cdxgen/cdxgen">cdxgen</a></td><td>OWASPのSBOM生成ツール。Javaのキーストアや証明書、JavaScript・TypeScriptのソースからCBOMを作れる</td></tr>
+</table>
+</div>
+<p>基本的な手順は次のとおりです。</p>
+<ol>
+<li>対象のリポジトリやコンテナイメージを決める。</li>
+<li>CBOMkitやcdxgenを実行し、CycloneDX形式のCBOMを出力する。</li>
+<li>CI(継続的インテグレーション)に組み込み、コードが変わるたびに更新する。</li>
+<li>複数のシステムのCBOMを集め、組織全体の一覧にする。</li>
+</ol>
+
+<h2>CBOMだけでは足りないこと</h2>
+<p>CBOMは「何が使われているか」の一覧です。移行計画にするには、さらに次の判断が必要です。</p>
+<ul>
+<li><strong>どの規則に当たるか:</strong>同じRSA-2048でも、政府調達、金融、米国向け製品、EU向け製品で、関係する規則と期限が変わります。</li>
+<li><strong>日本の基準との違い:</strong>たとえば共通鍵暗号について、日本政府は128bit相当の鍵長をより強い鍵長へ変更する検討を求めていますが、NISTはAES-128を引き続き承認しています。海外のツールの判定をそのまま使うと、日本の基準とずれることがあります。</li>
+<li><strong>優先順位:</strong>長く秘密にすべきデータを扱うか、外部とつながる通信か、機器の更新に何年かかるかで、順番が変わります。</li>
+</ul>
+<p>暗号移行ナビは、この「CBOMを日本の規則と期限に結びつける」部分を自動化するツールとして開発しています(<a href="../../">詳しく</a>)。</p>
+
+<p class="note">この記事は公開情報をもとに、AIの支援を受けて作成しています。規制の解釈や自社への適用は、原文を確認のうえ各組織の責任で判断してください。</p>
+
+<h2>出典</h2>
+<ul class="sources">
+<li><a href="https://researcher.ibm.com/blog/quantum-safe-cbomkit">IBM Research「Managing cryptography with CBOMkit」</a></li>
+<li><a href="https://github.com/IBM/cbomkit">CBOMkit(GitHub)</a></li>
+<li><a href="https://github.com/cdxgen/cdxgen">cdxgen(GitHub)</a></li>
+<li><a href="https://cycode.com/blog/cryptographic-bill-of-materials-cbom/">Cycode「What Is a Cryptographic Bill of Materials (CBOM)?」</a></li>
+<li><a href="https://www.qnulabs.com/blog/the-cryptographic-bill-of-materials-cbom-what-it-is-why-regulators-now-require-it-and-what-comes-after-discovery">QNu Labs「The Cryptographic Bill of Materials (CBOM)」</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Cryptographic_bill_of_materials">Wikipedia「Cryptographic bill of materials」</a></li>
+<li><a href="https://atmarkit.itmedia.co.jp/ait/articles/2512/08/news045.html">@IT「日本政府、2035年までに耐量子計算機暗号(PQC)に移行する方針」</a></li>
+</ul>
+</article>
+</main>
+<footer class="site"><div class="wide"><p><a href="../../">暗号移行ナビ</a><a href="../">解説記事</a><a href="mailto:dazhong7010@gmail.com">お問い合わせ</a></p></div></footer>
+</body>
+</html>

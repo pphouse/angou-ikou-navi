@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NIST IR 8547最終版とは? RSA・楕円曲線暗号は2030年に非推奨、2035年に使用不可 | 暗号移行ナビ</title>
+<meta name="description" content="2026年10月27日に公表されたNIST IR 8547最終版の要点。RSA・ECDSA・EdDSA・DHなど量子計算機に弱い公開鍵暗号は2030年以降に非推奨、2035年以降に使用不可に。草案からの変更点、代わりの暗号、日本企業への影響を解説します。">
+<link rel="canonical" href="https://pphouse.github.io/angou-ikou-navi/articles/nist-ir-8547/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="NIST IR 8547最終版とは? 2030年非推奨・2035年使用不可を解説">
+<meta property="og:url" content="https://pphouse.github.io/angou-ikou-navi/articles/nist-ir-8547/">
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "NIST IR 8547最終版とは? RSA・楕円曲線暗号は2030年に非推奨、2035年に使用不可",
+      "datePublished": "2026-12-04",
+      "dateModified": "2026-12-04",
+      "inLanguage": "ja",
+      "author": {"@type": "Organization", "name": "暗号移行ナビ", "url": "https://pphouse.github.io/angou-ikou-navi/"},
+      "publisher": {"@type": "Organization", "name": "暗号移行ナビ", "url": "https://pphouse.github.io/angou-ikou-navi/"},
+      "mainEntityOfPage": "https://pphouse.github.io/angou-ikou-navi/articles/nist-ir-8547/",
+      "about": ["NIST IR 8547", "耐量子計算機暗号", "Post-Quantum Cryptography"]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "NIST IR 8547最終版はいつ公表されましたか?", "acceptedAnswer": {"@type": "Answer", "text": "2026年10月27日です。2024年11月の初期草案は同日に取り下げられました。"}},
+        {"@type": "Question", "name": "RSAや楕円曲線暗号はいつ使えなくなりますか?", "acceptedAnswer": {"@type": "Answer", "text": "NISTの標準・ガイドライン上、量子計算機に弱い公開鍵暗号は2030年以降に非推奨、2035年以降に使用不可となります。鍵長にかかわらず適用されます。"}},
+        {"@type": "Question", "name": "非推奨と使用不可の違いは何ですか?", "acceptedAnswer": {"@type": "Answer", "text": "非推奨(deprecated)はリスクを評価したうえで使い続けることができる状態、使用不可(disallowed)はその用途に使ってはいけない状態です。"}},
+        {"@type": "Question", "name": "AESやSHA-2も移行が必要ですか?", "acceptedAnswer": {"@type": "Answer", "text": "NIST IR 8547では、AES-128/192/256やSHA-2、SHA-3は引き続き承認されています。ただし日本政府の中間とりまとめは、128bit相当の鍵長についてより強い鍵長への変更を検討するよう求めています。"}}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site">
+  <div class="wide">
+    <a class="logo" href="../../">暗号移行<span>ナビ</span></a>
+    <nav class="site"><a href="../">解説記事</a><a href="../../about.html">運営について</a></nav>
+  </div>
+</header>
+<main class="wrap">
+<p class="breadcrumb"><a href="../../">ホーム</a> › <a href="../">解説記事</a> › NIST IR 8547</p>
+<article>
+<h1>NIST IR 8547最終版とは? RSA・楕円曲線暗号は2030年に非推奨、2035年に使用不可</h1>
+<p class="meta">公開: 2026年12月4日 ・ 最終更新: 2026年12月4日 ・ 暗号移行ナビ</p>
+
+<div class="summary">
+<h2>要点</h2>
+<ul>
+<li>米国立標準技術研究所(NIST)は2026年10月27日、耐量子計算機暗号への移行計画をまとめた<strong>NIST IR 8547の最終版</strong>を公表した。</li>
+<li>RSA、ECDSA、EdDSA、DH、ECDHなど量子計算機に弱い公開鍵暗号は、<strong>2030年以降に非推奨、2035年以降に使用不可</strong>となる。</li>
+<li>2024年の草案では2035年まで使えそうに見えたP-256、RSA-3072、Ed25519も、最終版では<strong>2030年以降に非推奨</strong>になった。</li>
+<li>代わりの標準は、鍵交換がML-KEM(FIPS 203)、署名がML-DSA(FIPS 204)とSLH-DSA(FIPS 205)。</li>
+<li>AESやSHA-2、SHA-3など共通鍵暗号とハッシュ関数は引き続き承認されている。</li>
+</ul>
+</div>
+
+<h2>NIST IR 8547とは</h2>
+<p>NIST IR 8547「Transition to Post-Quantum Cryptography Standards」は、量子計算機に破られるおそれのある公開鍵暗号を、いつまでに、何に置き換えるかを定めたNISTの報告書です。2024年に公開されたFIPS 203・204・205が「どの暗号を使うか」を決めたのに対し、IR 8547は「古い暗号をいつやめるか」を決めた文書です。</p>
+<p>2024年11月12日に初期草案が出され、約2年後の2026年10月27日に最終版が公表されました。草案は同日に取り下げられています。</p>
+
+<h2>非推奨・使用不可になる時期</h2>
+<div class="table-wrap">
+<table>
+<tr><th>区分</th><th>例</th><th>非推奨</th><th>使用不可</th></tr>
+<tr><td>署名(112bit強度)</td><td>RSA-2048、P-224</td><td>2030年以降</td><td>2035年以降</td></tr>
+<tr><td>署名(128bit強度以上)</td><td>P-256、P-384、RSA-3072、Ed25519</td><td>2030年以降(最終版で追加)</td><td>2035年以降</td></tr>
+<tr><td>鍵確立</td><td>DH、ECDH、MQV、RSA鍵交換</td><td>2030年以降(全強度)</td><td>2035年以降</td></tr>
+</table>
+</div>
+<p><strong>非推奨(deprecated)</strong>は、データの持ち主がリスクを評価したうえで使い続けてよい状態です。<strong>使用不可(disallowed)</strong>は、NISTの標準・ガイドラインの上で、その用途に使ってはいけない状態です。</p>
+
+<h2>2024年の草案から何が変わったか</h2>
+<ul>
+<li><strong>128bit強度以上の署名も2030年に非推奨。</strong>草案では112bit強度の署名だけが2030年に非推奨で、P-256やRSA-3072、Ed25519は2035年まで使えるように読めました。最終版ではこの区別がなくなりました。</li>
+<li><strong>鍵確立も全強度で2030年に非推奨。</strong></li>
+<li><strong>ハイブリッド鍵確立の扱い。</strong>入力の一つがML-KEMなど承認済みの方式であれば、2035年以降もFIPS 140の認証を受けられるとされました。</li>
+<li><strong>代替KEMとしてHQCを選定。</strong>FIPSは策定中です。</li>
+<li><strong>ML-KEM-768を既定のパラメータとして推奨。</strong></li>
+<li><strong>TLSを早期の優先対象に。</strong>ハイブリッドTLSの指針はSP 800-52の次の改訂で示される予定です。</li>
+</ul>
+
+<h2>代わりに使う暗号</h2>
+<div class="table-wrap">
+<table>
+<tr><th>用途</th><th>標準</th><th>補足</th></tr>
+<tr><td>鍵交換(KEM)</td><td>ML-KEM(FIPS 203)</td><td>既定はML-KEM-768。代替としてHQCのFIPSを策定中</td></tr>
+<tr><td>デジタル署名</td><td>ML-DSA(FIPS 204)、SLH-DSA(FIPS 205)</td><td>FALCONベースのFN-DSAを策定中</td></tr>
+<tr><td>ファームウェア署名</td><td>LMS、XMSS</td><td>ステートフルなハッシュ署名</td></tr>
+</table>
+</div>
+<p>AES-128/192/256、SHA-2、SHA-3、Ascon(SP 800-232)は、量子計算機を考慮しても引き続き承認されています。ただし、日本政府の中間とりまとめは考え方が少し異なり、128bit相当の鍵長について、より強い鍵長への変更を検討するよう求めています。詳しくは<a href="../japan-pqc-2035/">日本のPQC移行の記事</a>で説明しています。</p>
+
+<h2>米国政府の期限</h2>
+<p>IR 8547とは別に、米国政府は連邦機関に対してより早い期限を設けています。</p>
+<ul>
+<li><strong>大統領令14412(2026年6月22日署名):</strong>重要な連邦システムは、2030年12月31日までにPQCの鍵確立を、2031年12月31日までにPQCの署名を導入する。</li>
+<li><strong>OMB覚書M-26-15(2026年6月24日):</strong>各機関はIR 8547に沿って移行計画を立てる。</li>
+<li><strong>政府調達:</strong>連邦調達規則(FAR)評議会は、対象となる政府請負業者に2030年12月31日までにPQCを含むFIPSへの準拠を求める規則を、180日以内に提案するとされています。</li>
+</ul>
+
+<h2>日本企業への影響</h2>
+<p>IR 8547は米国の文書で、日本企業に直接の法的義務はありません。ただし次のような場合は影響を受けます。</p>
+<ul>
+<li>米国政府や、その請負業者に製品・サービスを納めている。</li>
+<li>米国の顧客から、FIPS準拠やPQC対応を契約条件として求められる。</li>
+<li>製品に組み込んだ暗号ライブラリや機器が、NISTの基準に合わせて仕様を変える。</li>
+</ul>
+<p>日本政府も原則2035年までの移行を目標にしており、期限の考え方は米国とほぼそろっています。</p>
+
+<h2>まず何から始めるか</h2>
+<ol>
+<li><strong>暗号の棚卸し:</strong>どのシステムで、どの暗号を、どの鍵長で使っているかを洗い出します。<a href="../cbom/">CBOM(暗号部品表)</a>の形でまとめておくと、後の判定や報告に使えます。</li>
+<li><strong>長く守る必要があるデータから優先:</strong>今の通信を保存しておき、将来の量子計算機で解読する攻撃が想定されています。長期間秘密にすべきデータを扱うシステムを先に移行します。</li>
+<li><strong>TLSから着手:</strong>NISTもTLSを早期の優先対象にしています。</li>
+</ol>
+
+<p class="note">この記事は公開情報をもとに、AIの支援を受けて作成しています。規制の解釈や自社への適用は、原文を確認のうえ各組織の責任で判断してください。</p>
+
+<h2>出典</h2>
+<ul class="sources">
+<li><a href="https://postquantum.com/security-pqc/nist-ir-8547-final/">PostQuantum.com「NIST IR 8547 Final」</a></li>
+<li><a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-nist-ir8547-pqc-transition-20261030-csa-st/">Cloud Security Alliance「NIST IR 8547 Final: Post-Quantum Deadlines Become Vendor Requirements」</a></li>
+<li><a href="https://quantumcomputingreport.com/nist-releases-final-ir-8547-establishing-definitive-post-quantum-cryptography-transition-timeline-and-deprecation-schedules/">Quantum Computing Report「NIST Releases Final IR 8547」</a></li>
+<li><a href="https://cyberinsider.com/nist-post-quantum-cryptography-roadmap/">CyberInsider「NIST post-quantum cryptography roadmap」</a></li>
+</ul>
+</article>
+</main>
+<footer class="site"><div class="wide"><p><a href="../../">暗号移行ナビ</a><a href="../">解説記事</a><a href="mailto:dazhong7010@gmail.com">お問い合わせ</a></p></div></footer>
+</body>
+</html>

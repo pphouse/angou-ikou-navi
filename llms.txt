@@ -1,0 +1,21 @@
+# 暗号移行ナビ
+
+> 暗号移行ナビは、CycloneDX形式のCBOM(暗号部品表)を読み込み、CRYPTREC暗号リスト、NIST IR 8547、日本政府のPQC移行方針(国家サイバー統括室の中間とりまとめ)、金融庁の検討会報告書の期限に照らして、耐量子計算機暗号(PQC)への移行計画を日本語レポートにまとめるツールです。2026年12月時点で開発中、2027年前半に無料版を公開予定。
+
+要点:
+- 利用者の環境内で動き、CBOMやレポートを外部に送信しない。
+- 暗号処理や鍵の管理は行わない。判定と根拠の提示に専念する。
+- 判定ルールと根拠(元文書の該当箇所)をすべて公開する。
+- CBOMの作成にはCBOMkitやcdxgenなど既存のオープンソースツールを使う。
+- 判定は法的助言ではなく、判断の補助。
+
+## 解説記事
+
+- [NIST IR 8547最終版とは](https://pphouse.github.io/angou-ikou-navi/articles/nist-ir-8547/): 2026年10月27日公表。量子計算機に弱い公開鍵暗号は2030年以降に非推奨、2035年以降に使用不可。草案からの変更点と代替暗号。
+- [日本のPQC移行はいつまで](https://pphouse.github.io/angou-ikou-navi/articles/japan-pqc-2035/): 政府機関は原則2035年(2026年度に工程表)、金融は優先システムで2030年代半ばが目安。米国・EUとの比較。
+- [CBOM(暗号部品表)とは](https://pphouse.github.io/angou-ikou-navi/articles/cbom/): CBOMの中身、CBOMkit・cdxgenでの作り方、日本の基準とずれやすい点。
+
+## その他
+
+- [運営について](https://pphouse.github.io/angou-ikou-navi/about.html)
+- 連絡先: dazhong7010@gmail.com

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>暗号移行ナビ | 日本の規制に合わせた耐量子計算機暗号(PQC)移行計画を自動作成</title>
+<meta name="description" content="暗号移行ナビは、CBOM(暗号部品表)を読み込み、CRYPTREC・NIST IR 8547・政府のPQC移行方針・金融庁報告書の期限に照らして、日本語の暗号移行計画レポートを自動で作るツールです。現在開発中。">
+<link rel="canonical" href="https://pphouse.github.io/angou-ikou-navi/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="暗号移行ナビ | 日本の規制に合わせたPQC移行計画を自動作成">
+<meta property="og:description" content="CBOMを読み込み、日本の規制と期限に照らした暗号移行計画レポートを自動作成。顧客の環境内で動き、データを外に送りません。">
+<meta property="og:url" content="https://pphouse.github.io/angou-ikou-navi/">
+<meta property="og:locale" content="ja_JP">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://pphouse.github.io/angou-ikou-navi/#org",
+      "name": "暗号移行ナビ",
+      "alternateName": "Angou Ikou Navi",
+      "url": "https://pphouse.github.io/angou-ikou-navi/",
+      "email": "dazhong7010@gmail.com",
+      "description": "日本の規制に合わせた耐量子計算機暗号(PQC)移行計画を自動で作るツールを開発しています。"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://pphouse.github.io/angou-ikou-navi/#website",
+      "name": "暗号移行ナビ",
+      "url": "https://pphouse.github.io/angou-ikou-navi/",
+      "inLanguage": "ja",
+      "publisher": {"@id": "https://pphouse.github.io/angou-ikou-navi/#org"}
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "暗号移行ナビ",
+      "applicationCategory": "SecurityApplication",
+      "operatingSystem": "Linux, macOS, Windows",
+      "description": "CycloneDX形式のCBOM(暗号部品表)を読み込み、CRYPTREC暗号リスト、NIST IR 8547、日本政府のPQC移行方針、金融庁の検討会報告書に照らして、何を・いつまでに・どの順で移行するかを日本語レポートにまとめるツール。開発中で、2027年前半に無料版を公開予定。",
+      "publisher": {"@id": "https://pphouse.github.io/angou-ikou-navi/#org"}
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "暗号移行ナビとは何ですか?", "acceptedAnswer": {"@type": "Answer", "text": "CBOM(暗号部品表)を読み込み、日本の規制と期限に照らして耐量子計算機暗号(PQC)への移行計画を日本語レポートにまとめるツールです。現在開発中です。"}},
+        {"@type": "Question", "name": "データを外部に送信しますか?", "acceptedAnswer": {"@type": "Answer", "text": "送信しません。ツールは利用者の環境内で動き、CBOMやレポートを外部のサーバーに送らない設計です。"}},
+        {"@type": "Question", "name": "暗号化や鍵の管理も行いますか?", "acceptedAnswer": {"@type": "Answer", "text": "行いません。暗号処理や鍵には触れず、どの暗号がどの規則に当たるかを判定し、根拠とともに示すことに専念します。"}},
+        {"@type": "Question", "name": "CBOMはどうやって作りますか?", "acceptedAnswer": {"@type": "Answer", "text": "CBOMkitやcdxgenなど既存のオープンソースツールで作ったCycloneDX形式のCBOMを入力として使う予定です。"}},
+        {"@type": "Question", "name": "いつ使えますか?", "acceptedAnswer": {"@type": "Answer", "text": "2027年前半に無料版を公開する予定です。早期アクセスを希望する方はメールでご連絡ください。"}}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site">
+  <div class="wide">
+    <a class="logo" href="./">暗号移行<span>ナビ</span></a>
+    <nav class="site">
+      <a href="#how">仕組み</a>
+      <a href="articles/">解説記事</a>
+      <a href="#faq">よくある質問</a>
+      <a href="about.html">運営について</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wide">
+    <span class="badge">開発中 ・ 2027年前半に無料版を公開予定</span>
+    <h1>日本の規制に合わせて、<br>暗号の移行計画を自動で。</h1>
+    <p class="lead">暗号移行ナビは、システムで使われている暗号の一覧(CBOM)を読み込み、CRYPTREC・NIST IR 8547・政府のPQC移行方針・金融庁報告書の期限に照らして、「何を・いつまでに・どの順で」移行するかを日本語のレポートにまとめるツールです。</p>
+    <a class="btn" href="mailto:dazhong7010@gmail.com?subject=%E6%9A%97%E5%8F%B7%E7%A7%BB%E8%A1%8C%E3%83%8A%E3%83%93%20%E6%97%A9%E6%9C%9F%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B9%E5%B8%8C%E6%9C%9B">早期アクセスを希望する</a>
+    <a class="btn ghost" href="articles/">解説記事を読む</a>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wide">
+    <h2>なぜ今、暗号の移行計画が必要なのか</h2>
+    <p>量子コンピュータが実用化されると、RSAや楕円曲線暗号など現在の公開鍵暗号は安全でなくなると考えられています。各国はすでに移行の期限を決めました。</p>
+    <div class="table-wrap">
+    <table>
+      <tr><th>地域</th><th>主な期限</th><th>詳しく</th></tr>
+      <tr><td>米国</td><td>RSA・楕円曲線暗号などを2030年以降に非推奨、2035年以降に使用不可(NIST IR 8547最終版、2026年10月)</td><td><a href="articles/nist-ir-8547/">解説</a></td></tr>
+      <tr><td>日本(政府)</td><td>政府機関は原則2035年までに移行。2026年度に工程表を作成</td><td><a href="articles/japan-pqc-2035/">解説</a></td></tr>
+      <tr><td>日本(金融)</td><td>優先度の高いシステムで、2030年代半ばを目安にPQCを使える状態に(金融庁の検討会報告書、2024年11月)</td><td><a href="articles/japan-pqc-2035/">解説</a></td></tr>
+      <tr><td>EU</td><td>高リスク用途は2030年末までに移行(EUの協調ロードマップ)</td><td><a href="articles/japan-pqc-2035/#overseas">解説</a></td></tr>
+    </table>
+    </div>
+    <p>移行の第一歩は、どこでどの暗号を使っているかを洗い出すことです。そのうえで、それぞれの暗号がどの規則のどの期限に当たるのかを整理する作業は、今は多くの組織で人手に頼っています。</p>
+  </div>
+</section>
+
+<section class="block" id="how">
+  <div class="wide">
+    <h2>仕組み</h2>
+    <ol class="steps">
+      <li><strong>CBOMを読み込む</strong><p>CBOMkitやcdxgenなど既存のツールで作ったCycloneDX形式のCBOMを入力にします。</p></li>
+      <li><strong>規則に照らして判定</strong><p>暗号ごとに、CRYPTREC暗号リストやNIST IR 8547などのどの規則に当たるかを判定します。</p></li>
+      <li><strong>移行計画を出力</strong><p>何を・いつまでに・どの順で移行するかを日本語レポート(Word・PDF)にまとめます。</p></li>
+      <li><strong>根拠を表示</strong><p>すべての判定に、元の文書の該当箇所へのリンクを付けます。</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wide">
+    <h2>特長</h2>
+    <div class="grid3">
+      <div class="card"><h3>データを外に出さない</h3><p>ツールは利用者の環境内で動きます。CBOMやレポートを外部のサーバーに送信しません。</p></div>
+      <div class="card"><h3>暗号そのものには触れない</h3><p>暗号化や鍵の管理は行いません。判定と根拠の提示に専念するので、既存の仕組みを変えずに使えます。</p></div>
+      <div class="card"><h3>判定ルールを公開</h3><p>判定に使うルールと根拠はすべて公開します。出力を一行ずつ元の文書と照らし合わせられます。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wide">
+    <h2>解説記事</h2>
+    <div class="grid3">
+      <div class="card"><h3>NIST IR 8547最終版とは</h3><p>RSA・楕円曲線暗号は2030年以降に非推奨、2035年以降に使用不可。2024年の草案から何が変わったかを解説します。</p><a class="more" href="articles/nist-ir-8547/">読む</a></div>
+      <div class="card"><h3>日本のPQC移行:政府と金融の期限</h3><p>政府は原則2035年、金融は2030年代半ばが目安。日本の方針と海外との違いを整理します。</p><a class="more" href="articles/japan-pqc-2035/">読む</a></div>
+      <div class="card"><h3>CBOM(暗号部品表)とは</h3><p>暗号の棚卸しに使うCBOMの中身と作り方、日本の規制とつなげるときの注意点を解説します。</p><a class="more" href="articles/cbom/">読む</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="faq">
+  <div class="wide">
+    <h2>よくある質問</h2>
+    <details><summary>暗号移行ナビとは何ですか?</summary><p>CBOM(暗号部品表)を読み込み、日本の規制と期限に照らして耐量子計算機暗号(PQC)への移行計画を日本語レポートにまとめるツールです。現在開発中です。</p></details>
+    <details><summary>データを外部に送信しますか?</summary><p>送信しません。ツールは利用者の環境内で動き、CBOMやレポートを外部のサーバーに送らない設計です。</p></details>
+    <details><summary>暗号化や鍵の管理も行いますか?</summary><p>行いません。暗号処理や鍵には触れず、どの暗号がどの規則に当たるかを判定し、根拠とともに示すことに専念します。</p></details>
+    <details><summary>CBOMはどうやって作りますか?</summary><p>CBOMkitやcdxgenなど既存のオープンソースツールで作ったCycloneDX形式のCBOMを入力として使う予定です。作り方は<a href="articles/cbom/">CBOMの解説記事</a>にまとめています。</p></details>
+    <details><summary>判定結果は法的な助言ですか?</summary><p>いいえ。公開されている規制文書に基づく判断の補助です。最終的な判断は、各組織の責任で行ってください。</p></details>
+    <details><summary>いつ使えますか?</summary><p>2027年前半に無料版を公開する予定です。早期アクセスを希望する方は<a href="mailto:dazhong7010@gmail.com">dazhong7010@gmail.com</a>までご連絡ください。</p></details>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wide">
+    <p><a href="articles/">解説記事</a><a href="about.html">運営について</a><a href="mailto:dazhong7010@gmail.com">お問い合わせ</a></p>
+    <p>© 2026 暗号移行ナビ</p>
+  </div>
+</footer>
+</body>
+</html>
