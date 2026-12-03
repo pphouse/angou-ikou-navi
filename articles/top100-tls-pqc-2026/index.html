@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>時価総額上位100社の公開サイト、81社で耐量子鍵交換を確認 | 暗号移行ナビ</title>
+<meta name="description" content="国内上場企業100社の公開HTTPS接続を測定。耐量子ハイブリッド鍵交換は81社、静的RSA鍵交換は36社、TLS 1.0または1.1は8社で成立しました。">
+<link rel="canonical" href="https://pphouse.github.io/angou-ikou-navi/articles/top100-tls-pqc-2026/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="時価総額上位100社の公開サイト、81社で耐量子鍵交換を確認">
+<meta property="og:description" content="国内上場企業100社の公開HTTPS接続を測定。耐量子ハイブリッド鍵交換は81社、静的RSA鍵交換は36社、TLS 1.0または1.1は8社で成立しました。">
+<meta property="og:url" content="https://pphouse.github.io/angou-ikou-navi/articles/top100-tls-pqc-2026/">
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "時価総額上位100社の公開サイト、81社で耐量子鍵交換を確認", "description": "国内上場企業100社の公開HTTPS接続を測定。耐量子ハイブリッド鍵交換は81社、静的RSA鍵交換は36社、TLS 1.0または1.1は8社で成立しました。", "datePublished": "2026-12-04", "inLanguage": "ja", "mainEntityOfPage": "https://pphouse.github.io/angou-ikou-navi/articles/top100-tls-pqc-2026/", "publisher": {"@type": "Organization", "name": "暗号移行ナビ"}}</script>
+</head>
+<body>
+<header class="site"><div class="wide">
+  <a class="logo" href="../../">暗号移行<span>ナビ</span></a>
+  <nav class="site"><a href="../">解説記事</a><a href="../../about.html">運営について</a></nav>
+</div></header>
+<main class="wrap">
+<p class="breadcrumb"><a href="../../">ホーム</a> › <a href="../">解説記事</a> › 公開HTTPSの調査</p>
+<article>
+<h1>時価総額上位100社の公開サイト、81社で耐量子鍵交換を確認</h1>
+<p class="meta"><time datetime="2026-12-04">2026年12月4日</time>（日本時間）</p>
+<p>日本の時価総額上位100社の公開企業サイトに通常のHTTPSで接続したところ、<strong>81社で耐量子ハイブリッド鍵交換 <code>X25519MLKEM768</code> が選ばれた</strong>。100社すべてで接続が成立し、提示されたサーバー証明書を検証できた。</p>
+<p>同じ100サイトで接続条件を指定した追加試験では、TLS 1.2の静的RSA鍵交換が<strong>36社</strong>で成立した。TLS 1.0または1.1で接続できたのは<strong>8社</strong>で、そのうち8社では静的RSA鍵交換も成立した。</p>
+
+<h2>100サイトの接続結果</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th scope="col">接続条件</th><th scope="col">観測結果</th></tr></thead>
+<tbody>
+<tr><th scope="row">通常接続で耐量子ハイブリッド鍵交換を選択</th><td>81社</td></tr>
+<tr><th scope="row">TLS 1.3を指定</th><td>成立 89社 ／ TLS警告で不成立 9社 ／ 終了理由を特定できない不成立 2社</td></tr>
+<tr><th scope="row">TLS 1.2を指定</th><td>成立 100社 ／ TLS警告で不成立 0社 ／ 終了理由を特定できない不成立 0社</td></tr>
+<tr><th scope="row">TLS 1.2で静的RSA鍵交換だけを提示</th><td>成立 36社 ／ TLS警告で不成立 39社 ／ 終了理由を特定できない不成立 25社</td></tr>
+<tr><th scope="row">TLS 1.1を指定</th><td>成立 8社 ／ TLS警告で不成立 88社 ／ 終了理由を特定できない不成立 4社</td></tr>
+<tr><th scope="row">TLS 1.0を指定</th><td>成立 8社 ／ TLS警告で不成立 88社 ／ 終了理由を特定できない不成立 4社</td></tr>
+</tbody>
+</table>
+</div>
+<p>通常の接続で提示された証明書の公開鍵は、RSA-2048が72社、EC P-256が28社だった。鍵交換はセッションの通信鍵の確立に使われ、証明書は接続先の認証に使われる。耐量子ハイブリッド鍵交換が選ばれた接続でも、提示された証明書の公開鍵は従来方式だった。</p>
+
+<h2>静的RSAと旧TLSが残ると何が変わるか</h2>
+<p>静的RSA鍵交換には前方秘匿性がない。この方式で確立された通信が記録され、後にサーバーの秘密鍵が漏えいした場合、その通信が復号され得る。2026年7月に出たRFC 10015は、TLS 1.2で静的RSA鍵交換を選択してはならないと規定している。TLS 1.0と1.1もIETFにより廃止されている。<a href="https://www.rfc-editor.org/rfc/rfc10015.html#section-4">RFC 10015 第4節</a> ・ <a href="https://www.rfc-editor.org/rfc/rfc8996.html">RFC 8996</a></p>
+
+<h2>調査方法と読み方</h2>
+<p>対象は2026年12月3日18時40分更新の国内株式時価総額ランキングの上位100社。各社の公開企業サイトから1ホストを選び、12月4日にOpenSSL 4.0.3を使ってTCP 443へ接続し、証明書チェーンとホスト名を検証した。追加試験ではTLSのバージョンを指定し、静的RSAの試験ではTLS 1.2でその方式だけを提示した。通常の候補でTLS 1.3が成立しなかったサイトは、従来の鍵交換候補でも再確認した。</p>
+<p>成立数は測定時に確認できた数で、接続の終了理由を特定できなかったサイトもある。公開サイトの入口にはCDNなどが含まれ得る。社内システム、製品サイト、公開サイトの背後にある配信元は調査範囲外。</p>
+<p>Cloudflareが公表した12.8%は、同社から接続するオリジンサーバーでの耐量子鍵交換の対応率。今回測定したのは、外部クライアントから各社の公開サイトまでの接続で、母集団と測定区間が異なる。<a href="https://blog.cloudflare.com/automatic-key-exchange-for-origins/">Cloudflareの公表資料</a></p>
+</article>
+</main>
+<footer class="site"><div class="wide"><p><a href="../../">暗号移行ナビ</a><a href="mailto:dazhong7010@gmail.com">お問い合わせ</a></p></div></footer>
+</body>
+</html>

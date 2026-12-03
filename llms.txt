@@ -16,6 +16,7 @@
 
 ## 解説記事
 
+- [時価総額上位100社の公開サイト、81社で耐量子鍵交換を確認](https://pphouse.github.io/angou-ikou-navi/articles/top100-tls-pqc-2026/): 国内上場企業100社の公開HTTPS接続を測定。耐量子ハイブリッド鍵交換は81社、静的RSA鍵交換は36社、TLS 1.0または1.1は8社で成立しました。
 - [NIST IR 8547最終版とは](https://pphouse.github.io/angou-ikou-navi/articles/nist-ir-8547/): 2026年10月27日公表。量子計算機に弱い公開鍵暗号は2030年以降に非推奨、2035年以降に使用不可。草案からの変更点と代替暗号。
 - [日本のPQC移行はいつまで](https://pphouse.github.io/angou-ikou-navi/articles/japan-pqc-2035/): 政府機関は原則2035年(2026年度に工程表)、金融は優先システムで2030年代半ばが目安。米国・EUとの比較。
 - [CBOM(暗号部品表)とは](https://pphouse.github.io/angou-ikou-navi/articles/cbom/): CBOMの中身、CBOMkit・cdxgenでの作り方、日本の基準とずれやすい点。
