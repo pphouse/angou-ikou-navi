@@ -93,3 +93,5 @@ footer.site a { color: var(--ink-2); margin-right: 16px; }
   nav.site a { margin-left: 0; margin-right: 14px; font-size: 13px; }
   .btn.ghost { margin: 10px 0 0; }
 }
+pre { background: #1d2330; color: #e8ecf2; padding: 16px 18px; border-radius: 10px; overflow-x: auto; font-size: 13.5px; line-height: 1.6; }
+pre code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>暗号移行ナビ | 日本の規制に合わせた耐量子計算機暗号(PQC)移行計画を自動作成</title>
-<meta name="description" content="暗号移行ナビは、委託先への調査票・自社サイトのドメイン・ソースコードから暗号の利用箇所を洗い出し、CRYPTREC・NIST IR 8547・政府のPQC移行方針・金融庁報告書の期限に照らして、日本語の暗号移行計画レポートを自動で作るツールです。現在開発中。">
+<meta name="description" content="暗号移行ナビは、委託先への調査票・自社サイトのドメイン・ソースコードから暗号の利用箇所を洗い出し、CRYPTREC・NIST IR 8547・政府のPQC移行方針・金融庁報告書の期限に照らして、日本語の暗号移行計画レポートを自動で作る無料のオープンソースツールです(試作版)。">
 <link rel="canonical" href="https://pphouse.github.io/angou-ikou-navi/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="暗号移行ナビ | 日本の規制に合わせたPQC移行計画を自動作成">
@@ -23,7 +23,7 @@
       "alternateName": "Angou Ikou Navi",
       "url": "https://pphouse.github.io/angou-ikou-navi/",
       "email": "dazhong7010@gmail.com",
-      "description": "日本の規制に合わせた耐量子計算機暗号(PQC)移行計画を自動で作るツールを開発しています。"
+      "description": "日本の規制に合わせた耐量子計算機暗号(PQC)移行計画を自動で作るツールを開発・公開しています。"
     },
     {
       "@type": "WebSite",
@@ -38,18 +38,23 @@
       "name": "暗号移行ナビ",
       "applicationCategory": "SecurityApplication",
       "operatingSystem": "Linux, macOS, Windows",
-      "description": "委託先への調査票(Excel)、自社サーバーのTLS設定、ソースコード、CBOM(暗号部品表)から暗号の利用箇所を洗い出し、CRYPTREC暗号リスト、NIST IR 8547、日本政府のPQC移行方針、金融庁の検討会報告書に照らして、何を・いつまでに・どの順で移行するかを日本語レポートにまとめるツール。開発中で、2027年前半に無料版を公開予定。",
+      "description": "委託先への調査票(Excel)、自社サーバーのTLS設定、ソースコード、CBOM(暗号部品表)から暗号の利用箇所を洗い出し、CRYPTREC暗号リスト、NIST IR 8547、日本政府のPQC移行方針、金融庁の検討会報告書に照らして、何を・いつまでに・どの順で移行するかを日本語レポートにまとめるツール。オープンソース(Apache License 2.0)の試作版を公開中。",
+      "softwareVersion": "0.1.0",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "codeRepository": "https://github.com/pphouse/angou_navi",
+      "downloadUrl": "https://github.com/pphouse/angou_navi",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"},
       "publisher": {"@id": "https://pphouse.github.io/angou-ikou-navi/#org"}
     },
     {
       "@type": "FAQPage",
       "mainEntity": [
-        {"@type": "Question", "name": "暗号移行ナビとは何ですか?", "acceptedAnswer": {"@type": "Answer", "text": "CBOM(暗号部品表)を読み込み、日本の規制と期限に照らして耐量子計算機暗号(PQC)への移行計画を日本語レポートにまとめるツールです。現在開発中です。"}},
+        {"@type": "Question", "name": "暗号移行ナビとは何ですか?", "acceptedAnswer": {"@type": "Answer", "text": "暗号の利用箇所を洗い出し、日本の規制と期限に照らして耐量子計算機暗号(PQC)への移行計画を日本語レポートにまとめる、無料のオープンソースツールです。"}},
         {"@type": "Question", "name": "データを外部に送信しますか?", "acceptedAnswer": {"@type": "Answer", "text": "送信しません。ツールは利用者の環境内で動き、CBOMやレポートを外部のサーバーに送らない設計です。"}},
         {"@type": "Question", "name": "暗号化や鍵の管理も行いますか?", "acceptedAnswer": {"@type": "Answer", "text": "行いません。暗号処理や鍵には触れず、どの暗号がどの規則に当たるかを判定し、根拠とともに示すことに専念します。"}},
         {"@type": "Question", "name": "CBOM(暗号部品表)がなくても使えますか?", "acceptedAnswer": {"@type": "Answer", "text": "使えます。委託先・各部署に配る調査票、自社サーバーのドメイン、ソースコードのどれからでも始められます。見つけた暗号の利用箇所は、CycloneDX形式のCBOMとして書き出すこともできます。"}},
         {"@type": "Question", "name": "ソースコードが手元にない場合はどうすればよいですか?", "acceptedAnswer": {"@type": "Answer", "text": "ツールが作るExcelの調査票を委託先に配り、記入してもらった回答を読み込むと、移行計画のレポートになります。"}},
-        {"@type": "Question", "name": "いつ使えますか?", "acceptedAnswer": {"@type": "Answer", "text": "2027年前半に無料版を公開する予定です。早期アクセスを希望する方はメールでご連絡ください。"}}
+        {"@type": "Question", "name": "いつ使えますか?", "acceptedAnswer": {"@type": "Answer", "text": "試作版(v0.1.0)をGitHubで無料公開しています。Python 3.11以上があれば、pipでインストールして使えます。"}}
       ]
     }
   ]
@@ -65,6 +70,7 @@
       <a href="#how">仕組み</a>
       <a href="articles/">解説記事</a>
       <a href="#faq">よくある質問</a>
+      <a href="https://github.com/pphouse/angou_navi">GitHub</a>
       <a href="about.html">運営について</a>
     </nav>
   </div>
@@ -73,10 +79,10 @@
 <main>
 <section class="hero">
   <div class="wide">
-    <span class="badge">開発中 ・ 2027年前半に無料版を公開予定</span>
+    <span class="badge">試作版を無料公開中 ・ オープンソース</span>
     <h1>日本の規制に合わせて、<br>暗号の移行計画を自動で。</h1>
     <p class="lead">暗号移行ナビは、システムのどこでどの暗号を使っているかを洗い出し、CRYPTREC・NIST IR 8547・政府のPQC移行方針・金融庁報告書の期限に照らして、「何を・いつまでに・どの順で」移行するかを日本語のレポートにまとめるツールです。委託先への調査票、自社サイトのドメイン、ソースコードのどれからでも始められます。</p>
-    <a class="btn" href="mailto:dazhong7010@gmail.com?subject=%E6%9A%97%E5%8F%B7%E7%A7%BB%E8%A1%8C%E3%83%8A%E3%83%93%20%E6%97%A9%E6%9C%9F%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B9%E5%B8%8C%E6%9C%9B">早期アクセスを希望する</a>
+    <a class="btn" href="#try">使ってみる(無料)</a>
     <a class="btn ghost" href="articles/">解説記事を読む</a>
   </div>
 </section>
@@ -111,6 +117,26 @@
       <tr><td>CBOM(暗号部品表)</td><td>ファイルを読み込む</td><td>CBOMに載っているすべての暗号</td></tr>
     </table>
     </div>
+  </div>
+</section>
+
+<section class="block" id="try">
+  <div class="wide">
+    <h2>使ってみる</h2>
+    <p>Python 3.11以上が入ったパソコンで、次のコマンドを実行します。データは外部に送信されません。</p>
+<pre><code># インストール
+pip install "angou-navi[excel] @ git+https://github.com/pphouse/angou_navi"
+
+# 委託先・各部署に配る調査票を作る → 回答を読み込んでレポートにする
+angou-navi survey new -o 暗号の利用状況調査票.xlsx
+angou-navi survey read 回答_A社.xlsx 回答_B社.xlsx -o report.html
+
+# 自社サイトのTLSと証明書を調べる(自社または許可を得たサーバーのみ)
+angou-navi tls www.example.co.jp -o report.html
+
+# ソースコードを走査する
+angou-navi code ./my-project -o report.html</code></pre>
+    <p>レポートはブラウザで開けます。印刷すればPDFにもなります。詳しい使い方とソースコードは<a href="https://github.com/pphouse/angou_navi">GitHub</a>で公開しています。判定に使うルールと根拠も<a href="https://github.com/pphouse/angou_navi/blob/main/docs/RULES.md">すべて公開</a>しています。</p>
   </div>
 </section>
 
@@ -151,13 +177,13 @@
 <section class="block" id="faq">
   <div class="wide">
     <h2>よくある質問</h2>
-    <details><summary>暗号移行ナビとは何ですか?</summary><p>CBOM(暗号部品表)を読み込み、日本の規制と期限に照らして耐量子計算機暗号(PQC)への移行計画を日本語レポートにまとめるツールです。現在開発中です。</p></details>
+    <details><summary>暗号移行ナビとは何ですか?</summary><p>暗号の利用箇所を洗い出し、日本の規制と期限に照らして耐量子計算機暗号(PQC)への移行計画を日本語レポートにまとめるツールです。現在開発中です。</p></details>
     <details><summary>データを外部に送信しますか?</summary><p>送信しません。ツールは利用者の環境内で動き、CBOMやレポートを外部のサーバーに送らない設計です。</p></details>
     <details><summary>暗号化や鍵の管理も行いますか?</summary><p>行いません。暗号処理や鍵には触れず、どの暗号がどの規則に当たるかを判定し、根拠とともに示すことに専念します。</p></details>
     <details><summary>CBOM(暗号部品表)がなくても使えますか?</summary><p>使えます。委託先・各部署に配る調査票、自社サーバーのドメイン、ソースコードのどれからでも始められます。見つけた暗号の利用箇所は、CycloneDX形式のCBOMとして書き出すこともできます。CBOMについては<a href="articles/cbom/">解説記事</a>にまとめています。</p></details>
     <details><summary>開発を委託していて、ソースコードが手元にありません。</summary><p>ツールが作るExcelの調査票を委託先に配り、記入してもらってください。暗号方式や用途は一覧から選べ、分からない項目は「不明」のままで構いません。返ってきた調査票をまとめて読み込むと、移行計画のレポートになります。</p></details>
     <details><summary>判定結果は法的な助言ですか?</summary><p>いいえ。公開されている規制文書に基づく判断の補助です。最終的な判断は、各組織の責任で行ってください。</p></details>
-    <details><summary>いつ使えますか?</summary><p>2027年前半に無料版を公開する予定です。早期アクセスを希望する方は<a href="mailto:dazhong7010@gmail.com">dazhong7010@gmail.com</a>までご連絡ください。</p></details>
+    <details><summary>いつ使えますか?</summary><p>試作版(v0.1.0)を<a href="https://github.com/pphouse/angou_navi">GitHub</a>で無料公開しています。使い方は<a href="#try">使ってみる</a>をご覧ください。誤りや要望は<a href="mailto:dazhong7010@gmail.com">dazhong7010@gmail.com</a>までお知らせください。</p></details>
   </div>
 </section>
 </main>
